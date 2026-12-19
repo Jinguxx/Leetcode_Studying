@@ -1,0 +1,20 @@
+class Solution:
+    def gcdOfStrings(self, str1: str, str2: str) -> str:
+        #check if the string have a repeating pattern
+        pattern1 = ""
+        pattern2 = ""
+        merged = ""
+
+        #check if the patterns are the same
+        pattern1 += str1 + str2
+        pattern2 += str2 + str1
+        #print(pattern1) 
+        #print(pattern2) 
+
+        if pattern1 == pattern2:
+            merged += pattern1
+
+        #find the gcd og both string
+        n = math.gcd(len(str1),len(str2))
+
+        return merged[:n]
