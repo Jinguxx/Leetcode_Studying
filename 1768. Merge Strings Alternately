@@ -1,0 +1,25 @@
+class Solution:
+    def mergeAlternately(self, word1: str, word2: str) -> str:
+        #initiate return string
+        merged = ""
+        left_over = ""
+        #loop through both arrays so that we do not reach an exception
+        for i in range(min(len(word1),len(word2))):
+            #concat both arrays together
+            merged += word1[i]
+            merged += word2[i] 
+        
+            #print(merged)
+        
+        #compare the size of both arrays
+        if len(word1) > len(word2):
+            #we will slice word1 at the size of word2 to the length of word 1
+            #print(word1[len(word2):])
+            left_over += word1[len(word2):]
+        else:
+            #print(word2[len(word1):])
+            left_over += word2[len(word1):]
+
+        merged += left_over
+
+        return merged
