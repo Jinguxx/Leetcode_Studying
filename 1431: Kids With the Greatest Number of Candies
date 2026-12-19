@@ -1,0 +1,13 @@
+class Solution:
+    def kidsWithCandies(self, candies: list[int], extraCandies: int) -> list[bool]:
+        answerBool = []
+        maxCandy = max(candies)
+
+        #we need to access the ith kid and the # of candies they have
+        for i in range(len(candies)):
+            #give ith kid the extra candies
+            n = candies[i] + extraCandies
+            #compare the max candy with the current kid
+            answerBool.append(n >= maxCandy)
+
+        return answerBool
